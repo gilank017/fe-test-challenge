@@ -25,7 +25,7 @@ export default function RootLayout({
         <ColorSchemeScript />
       </head>
       <body className={`${montserratFont.variable}`}>
-        <MantineProvider withGlobalStyles withNormalizeCSS forceColorScheme="light">
+        <MantineProvider>
           {children}
         </MantineProvider>
       </body>

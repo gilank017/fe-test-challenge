@@ -2,20 +2,66 @@
 
 import { useState, useEffect } from 'react'
 import { Container, Grid, Stack, Title, Text, Badge, Group, Divider, Button, Box } from '@mantine/core'
-import { IconChevronLeft, IconShoppingCart } from '@tabler/icons-react'
+import { IconChevronLeft } from '@tabler/icons-react'
 import Link from 'next/link'
 import ProductImages from '@/components/ProductImages'
 import LoadingData from '@/components/LoadingData'
 import { detailProduct } from '@/services/product'
 import { useParams } from 'next/navigation'
 
+export interface Review {
+  rating: number
+  comment: string
+  date: string
+  reviewerName: string
+  reviewerEmail: string
+}
+
+export interface Dimensions {
+  width: number
+  height: number
+  depth: number
+}
+
+export interface Meta {
+  createdAt: string
+  updatedAt: string
+  barcode: string
+  qrCode: string
+}
+
+export interface ProductDetail {
+  id: number
+  title: string
+  description: string
+  category: string
+  price: number
+  discountPercentage: number
+  rating: number
+  stock: number
+  tags: string[]
+  brand?: string
+  sku: string
+  weight: number
+  dimensions: Dimensions
+  warrantyInformation: string
+  shippingInformation: string
+  availabilityStatus: string
+  reviews: Review[]
+  returnPolicy: string
+  minimumOrderQuantity: number
+  meta: Meta
+  images: string[]
+  thumbnail: string
+}
+
 export default function DetailProductPage() {
   const param = useParams()
-  const productId = param.id
-  const [loadingDetail, setLoadingDetail] = useState(true)
-  const [product, setProduct] = useState(null)
+  const productId = `${param.id}`
+  const [loadingDetail, setLoadingDetail] = useState<boolean>(true)
+  const [product, setProduct] = useState<ProductDetail | null>(null)
 
-  const handleGetDetailProduct = async(id) => {
+  const handleGetDetailProduct = async(id: string) => {
     setLoadingDetail(true)
     try {
       const response = await detailProduct(id)

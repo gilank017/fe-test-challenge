@@ -40,7 +40,7 @@ export default function ProductList() {
 
   const filteredProducts = products.sort((a, b) => sortOrder === 'asc' ? a.price - b.price : b.price - a.price);
 
-  const loadData = (data) => {
+  const loadData = (data: Product[]) => {
     return (
       <Grid>
         {data.map(product => (

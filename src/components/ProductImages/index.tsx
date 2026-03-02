@@ -12,8 +12,7 @@ export default function ProductImages({ images, title }: ProductImagesProps) {
   return (
     <Paper withBorder radius="md" p="xs">
       <Carousel 
-        withIndicators 
-        loop 
+        withIndicators
         classNames={{
           root: 'product-carousel'
         }}
